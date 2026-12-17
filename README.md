@@ -69,7 +69,3 @@ Edit the `LANGUAGES` array in `data.js`:
 The translations are adapted from [Freelang](https://www.freelang.com/) ("I love you in all languages") and [Omniglot](https://www.omniglot.com/) ("I love you in many languages"). Where a source gave more than one form, one common form is used.
 
 Fonts: Cormorant Garamond, Outfit and Noto fonts, served by Google Fonts under the SIL Open Font License.
-
-## License
-
-This README does not set a license. Add a `LICENSE` file (for example MIT) before you share the code, and keep the credits above.
