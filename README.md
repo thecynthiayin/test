@@ -22,11 +22,14 @@ The page has no build step and no framework. It is plain HTML, CSS and JavaScrip
 Open `index.html` in a modern browser. You can also use a local server:
 
 ```bash
-cd "ily flower code"
 python -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
+
+### GitHub Pages
+
+The site files are in the repo root. In the repo settings, set Pages source to the `main` branch and `/ (root)`. The site then opens at `https://<user>.github.io/<repo>/`.
 
 You need an internet connection for the web fonts. Without it, the page uses system fonts.
 
