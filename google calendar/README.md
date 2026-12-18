@@ -16,7 +16,7 @@ Small cherry 🍒, bow 🎀, and rabbit 🐰 charms appear beside the popup titl
 6. Refresh any open Google Calendar tab.
 7. Pin **Petal** from the extensions menu so its popup is easy to open.
 
-If you update the files later, click **Reload** on the extension card in `edge://extensions`, then refresh Google Calendar.
+If you update the files later, click **Reload** on the extension card in `edge://extensions`. Open Google Calendar tabs refresh on their own. You can also refresh them by hand.
 
 ## Use
 
@@ -34,8 +34,9 @@ Your settings are saved in Edge. They apply to every Google Calendar tab.
 - The Calendar page background, panels, buttons, and menus.
 - Text, input fields, and dialog boxes.
 - Event chips, using one of eight pastel colors per calendar. Events from the same calendar share one color.
+- Each event and task chip also gets one small cute charm: cherry, bow, or rabbit. The charm is chosen from the event or task and stays the same for it.
 - Light and dark styles for each pink shade.
-- Three tiny emoji charms: a cherry pair, a bow, and a rabbit. The Calendar pill hides on windows narrower than 900 px and in print.
+- Three tiny emoji charms: a cherry pair, a bow, and a rabbit. The Calendar pill is drawn by CSS on the page body. It stays on top of the page at every window width and hides only in print.
 
 The sidebar calendar list keeps Google's own color dots. Only event chips get the new pastel colors.
 
@@ -44,17 +45,18 @@ The sidebar calendar list keeps Google's own color dots. Only event chips get th
 | Permission | Why it is needed |
 | --- | --- |
 | `storage` | Saves your mode, shade, and on/off choice in Edge sync storage. |
-| `https://calendar.google.com/*` | Lets the themed styles and script run on Google Calendar. It also lets the popup find an open Calendar tab. |
+| `https://calendar.google.com/*` | Lets the themed styles and script run on Google Calendar. It also lets the popup find an open Calendar tab, and lets the background script refresh open tabs after an update. |
 
-The extension uses no other sites, no analytics, and no background service.
+The extension uses no other sites and no analytics.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `manifest.json` | Extension details, permissions, icons, popup, and content script. |
-| `content.js` | Reads your settings, applies the theme, colors event chips, and adds the charm pill. |
-| `calendar.css` | All light and dark theme styles and the three pink shades. |
+| `content.js` | Reads your settings, applies the theme, colors event chips, and adds a small charm to each event or task chip. |
+| `background.js` | Refreshes open Google Calendar tabs when the extension is installed, updated, or reloaded. |
+| `calendar.css` | All light and dark theme styles, the three pink shades, the Calendar charm pill, and event charms. |
 | `popup.html` | Popup layout. |
 | `popup.css` | Popup styles for each mode and shade. |
 | `popup.js` | Saves settings and updates the popup preview. |
