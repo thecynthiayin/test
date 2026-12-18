@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Petal — Pink Google Calendar",
+  "short_name": "Petal",
+  "version": "1.0.0",
+  "description": "A soft, girly pink theme for Google Calendar, with light, dark, and auto modes.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://calendar.google.com/*"],
+  "action": {
+    "default_title": "Petal — Google Calendar theme",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://calendar.google.com/*"],
+      "css": ["calendar.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

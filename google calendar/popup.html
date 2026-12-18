@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-accent="blush" data-enabled="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Petal — Google Calendar theme</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <div class="bloom bloom-one" aria-hidden="true"></div>
+    <div class="bloom bloom-two" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <g fill="currentColor">
+              <ellipse cx="24" cy="11.5" rx="6.2" ry="10" />
+              <ellipse cx="24" cy="11.5" rx="6.2" ry="10" transform="rotate(72 24 24)" />
+              <ellipse cx="24" cy="11.5" rx="6.2" ry="10" transform="rotate(144 24 24)" />
+              <ellipse cx="24" cy="11.5" rx="6.2" ry="10" transform="rotate(216 24 24)" />
+              <ellipse cx="24" cy="11.5" rx="6.2" ry="10" transform="rotate(288 24 24)" />
+            </g>
+            <circle cx="24" cy="24" r="5.2" fill="#ffe3a3" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>Petal</h1>
+          <p>Google Calendar theme</p>
+        </div>
+      </div>
+
+      <label class="switch" title="Turn the theme on or off">
+        <input id="enabledToggle" type="checkbox" checked>
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="sr-only">Theme enabled</span>
+      </label>
+    </header>
+
+    <section class="preview-card" aria-label="Theme preview">
+      <div class="preview-cal" aria-hidden="true">
+        <div class="preview-bar">
+          <span class="mini-logo">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <g fill="currentColor">
+                <ellipse cx="12" cy="6.4" rx="3" ry="5" />
+                <ellipse cx="12" cy="6.4" rx="3" ry="5" transform="rotate(72 12 12)" />
+                <ellipse cx="12" cy="6.4" rx="3" ry="5" transform="rotate(144 12 12)" />
+                <ellipse cx="12" cy="6.4" rx="3" ry="5" transform="rotate(216 12 12)" />
+                <ellipse cx="12" cy="6.4" rx="3" ry="5" transform="rotate(288 12 12)" />
+              </g>
+            </svg>
+          </span>
+          <span class="preview-title">December</span>
+          <span class="preview-today">Today</span>
+          <span class="preview-avatar">M</span>
+        </div>
+
+        <div class="preview-body">
+          <aside class="preview-side">
+            <span class="preview-create"><i>+</i> Create</span>
+            <span class="side-item is-active">Calendar</span>
+            <span class="side-item">My week</span>
+            <span class="side-dots">
+              <i class="dot dot-one"></i>
+              <i class="dot dot-two"></i>
+              <i class="dot dot-three"></i>
+            </span>
+          </aside>
+
+          <div class="preview-grid">
+            <div class="preview-days">
+              <div><small>Mon</small><b>14</b></div>
+              <div><small>Tue</small><b>15</b></div>
+              <div><small>Wed</small><b>16</b></div>
+              <div><small>Thu</small><b>17</b></div>
+              <div class="is-today"><small>Fri</small><b>18</b></div>
+              <div class="is-weekend"><small>Sat</small><b>19</b></div>
+              <div class="is-weekend"><small>Sun</small><b>20</b></div>
+            </div>
+
+            <div class="preview-events">
+              <span class="ev ev-1"><i></i>Pilates · 9:00</span>
+              <span class="ev ev-2"><i></i>Coffee with Mia</span>
+              <span class="ev ev-3"><i></i>Vision board night · 19:00</span>
+            </div>
+          </div>
+        </div>
+
+        <span class="preview-sparkle sparkle-one">✦</span>
+        <span class="preview-sparkle sparkle-two">✦</span>
+        <span class="preview-heart">♡</span>
+      </div>
+
+      <span id="previewLabel" class="preview-label">Petal · Day</span>
+    </section>
+
+    <section class="control-group">
+      <div class="section-head">
+        <h2>Appearance</h2>
+        <span id="modeHint" class="hint">Always light pink</span>
+      </div>
+      <div class="segmented" role="radiogroup" aria-label="Appearance">
+        <label class="seg">
+          <input type="radio" name="mode" value="light" checked>
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" />
+            </svg>
+            Light
+          </span>
+        </label>
+        <label class="seg">
+          <input type="radio" name="mode" value="dark">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M19.7 14.6A8.1 8.1 0 0 1 9.4 4.3a8.2 8.2 0 1 0 10.3 10.3Z" />
+            </svg>
+            Dark
+          </span>
+        </label>
+        <label class="seg">
+          <input type="radio" name="mode" value="auto">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M11 4.2 12.2 7.5 15.5 8.7 12.2 9.9 11 13.2 9.8 9.9 6.5 8.7 9.8 7.5 11 4.2Z" />
+              <path d="M17.6 13.4l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+            </svg>
+            Auto
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <section class="control-group">
+      <div class="section-head">
+        <h2>Pink shade</h2>
+        <span id="accentHint" class="hint">Soft &amp; sweet</span>
+      </div>
+      <div class="swatches" role="radiogroup" aria-label="Pink shade">
+        <label class="swatch">
+          <input type="radio" name="accent" value="blush" checked>
+          <span class="swatch-card">
+            <span class="swatch-chip swatch-blush" aria-hidden="true"></span>
+            <span class="swatch-name">Petal</span>
+          </span>
+        </label>
+        <label class="swatch">
+          <input type="radio" name="accent" value="rose">
+          <span class="swatch-card">
+            <span class="swatch-chip swatch-rose" aria-hidden="true"></span>
+            <span class="swatch-name">Rose</span>
+          </span>
+        </label>
+        <label class="swatch">
+          <input type="radio" name="accent" value="mauve">
+          <span class="swatch-card">
+            <span class="swatch-chip swatch-mauve" aria-hidden="true"></span>
+            <span class="swatch-name">Mauve</span>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <button id="openCalendar" class="cta" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3.5" y="5" width="17" height="15" rx="4" />
+        <path d="M3.5 9.8h17M8 3.2v3.6M16 3.2v3.6" />
+        <path d="M12 17.2c-1.6-1.2-3.2-2.4-3.2-4a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 1.6-1.6 2.8-3.2 4Z" />
+      </svg>
+      <span>Open Google Calendar</span>
+      <span class="cta-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <p class="footnote">
+      <span class="footnote-heart" aria-hidden="true">♥</span>
+      Only runs on calendar.google.com. Changes apply live.
+    </p>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

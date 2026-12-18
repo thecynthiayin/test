@@ -1,0 +1,593 @@
+/*
+ * Petal — pink Google Calendar theme
+ * All rules only apply while <html data-petal="on"> is set by content.js,
+ * so turning the theme off restores Google Calendar's own styling.
+ */
+
+/* ==========================================================================
+   1. Palette — light (default)
+   ========================================================================== */
+
+html[data-petal="on"] {
+  --p-bg: #fff3f7;
+  --p-main: #fffafc;
+  --p-sidebar: #fff8fb;
+  --p-surface: #ffffff;
+  --p-surface-2: #fff0f5;
+  --p-surface-3: #ffe2ed;
+  --p-ink: #472636;
+  --p-ink-2: #76495c;
+  --p-ink-3: #a27d8d;
+  --p-line: #f3d8e3;
+  --p-line-strong: #e8bccf;
+  --p-accent: #e85c8c;
+  --p-accent-hover: #d8477b;
+  --p-accent-soft: #ffe0eb;
+  --p-accent-softer: #fff0f6;
+  --p-accent-ink: #a82d5d;
+  --p-accent-rgb: 232, 92, 140;
+  --p-on-accent: #ffffff;
+  --p-shadow: 112, 31, 70;
+  --p-top-light: 0.78;
+  --p-error: #c22f5b;
+  --p-on-error: #ffffff;
+  --p-error-soft: #ffe0e7;
+  --p-error-ink: #6f1231;
+
+  color-scheme: light;
+  accent-color: var(--p-accent) !important;
+  background-color: var(--p-bg) !important;
+  color: var(--p-ink) !important;
+  scrollbar-color: var(--p-line-strong) var(--p-bg) !important;
+}
+
+/* ==========================================================================
+   2. Palette — dark (midnight rose, default accent)
+   ========================================================================== */
+
+html[data-petal="on"][data-petal-mode="dark"] {
+  --p-bg: #1a1016;
+  --p-main: #22141c;
+  --p-sidebar: #20131b;
+  --p-surface: #2d1a24;
+  --p-surface-2: #291722;
+  --p-surface-3: #3a2130;
+  --p-ink: #ffe8f1;
+  --p-ink-2: #dcb8c8;
+  --p-ink-3: #ad8799;
+  --p-line: #432838;
+  --p-line-strong: #5f3a4c;
+  --p-accent: #ff9dbe;
+  --p-accent-hover: #ff86ae;
+  --p-accent-soft: #4a2536;
+  --p-accent-softer: #3a1c2a;
+  --p-accent-ink: #ffd3e1;
+  --p-accent-rgb: 255, 157, 190;
+  --p-on-accent: #3a1022;
+  --p-shadow: 0, 0, 0;
+  --p-top-light: 0.04;
+  --p-error: #ff7e9f;
+  --p-on-error: #3d0d1c;
+  --p-error-soft: #57202f;
+  --p-error-ink: #ffd9e2;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   3. Pink shade accents
+   ========================================================================== */
+
+html[data-petal="on"][data-petal-accent="rose"] {
+  --p-accent: #d94f6f;
+  --p-accent-hover: #c73c5d;
+  --p-accent-soft: #ffe0e5;
+  --p-accent-softer: #fff0f2;
+  --p-accent-ink: #a62a46;
+  --p-accent-rgb: 217, 79, 111;
+}
+
+html[data-petal="on"][data-petal-accent="mauve"] {
+  --p-accent: #b85fa8;
+  --p-accent-hover: #a34c93;
+  --p-accent-soft: #f7e1f4;
+  --p-accent-softer: #fcf0fa;
+  --p-accent-ink: #8b317d;
+  --p-accent-rgb: 184, 95, 168;
+}
+
+html[data-petal="on"][data-petal-mode="dark"][data-petal-accent="rose"] {
+  --p-accent: #ff9aaa;
+  --p-accent-hover: #ff8295;
+  --p-accent-soft: #4b2430;
+  --p-accent-softer: #3a1c25;
+  --p-accent-ink: #ffd5dc;
+  --p-accent-rgb: 255, 154, 170;
+  --p-on-accent: #3d1020;
+}
+
+html[data-petal="on"][data-petal-mode="dark"][data-petal-accent="mauve"] {
+  --p-accent: #e9a4dd;
+  --p-accent-hover: #dc8fd0;
+  --p-accent-soft: #44253f;
+  --p-accent-softer: #341c30;
+  --p-accent-ink: #f9d3f2;
+  --p-accent-rgb: 233, 164, 221;
+  --p-on-accent: #371433;
+}
+
+/* ==========================================================================
+   4. Google Material tokens — remapped to Petal
+   ========================================================================== */
+
+html[data-petal="on"],
+html[data-petal="on"] body {
+  --gm3-sys-color-primary: var(--p-accent) !important;
+  --gm3-sys-color-on-primary: var(--p-on-accent) !important;
+  --gm3-sys-color-primary-container: var(--p-accent-soft) !important;
+  --gm3-sys-color-on-primary-container: var(--p-accent-ink) !important;
+  --gm3-sys-color-secondary: var(--p-accent) !important;
+  --gm3-sys-color-on-secondary: var(--p-on-accent) !important;
+  --gm3-sys-color-secondary-container: var(--p-accent-soft) !important;
+  --gm3-sys-color-on-secondary-container: var(--p-accent-ink) !important;
+  --gm3-sys-color-tertiary: var(--p-accent-ink) !important;
+  --gm3-sys-color-on-tertiary: var(--p-on-accent) !important;
+  --gm3-sys-color-tertiary-container: var(--p-accent-softer) !important;
+  --gm3-sys-color-on-tertiary-container: var(--p-accent-ink) !important;
+  --gm3-sys-color-error: var(--p-error) !important;
+  --gm3-sys-color-on-error: var(--p-on-error) !important;
+  --gm3-sys-color-error-container: var(--p-error-soft) !important;
+  --gm3-sys-color-on-error-container: var(--p-error-ink) !important;
+  --gm3-sys-color-background: var(--p-bg) !important;
+  --gm3-sys-color-on-background: var(--p-ink) !important;
+  --gm3-sys-color-surface: var(--p-main) !important;
+  --gm3-sys-color-on-surface: var(--p-ink) !important;
+  --gm3-sys-color-surface-variant: var(--p-accent-soft) !important;
+  --gm3-sys-color-on-surface-variant: var(--p-ink-2) !important;
+  --gm3-sys-color-surface-dim: var(--p-main) !important;
+  --gm3-sys-color-surface-bright: var(--p-surface) !important;
+  --gm3-sys-color-surface-container-lowest: var(--p-surface) !important;
+  --gm3-sys-color-surface-container-low: var(--p-surface-2) !important;
+  --gm3-sys-color-surface-container: var(--p-surface-2) !important;
+  --gm3-sys-color-surface-container-high: var(--p-surface-3) !important;
+  --gm3-sys-color-surface-container-highest: var(--p-line) !important;
+  --gm3-sys-color-outline: var(--p-line-strong) !important;
+  --gm3-sys-color-outline-variant: var(--p-line) !important;
+  --gm3-sys-color-inverse-surface: var(--p-ink) !important;
+  --gm3-sys-color-inverse-on-surface: var(--p-bg) !important;
+  --gm3-sys-color-inverse-primary: var(--p-accent-soft) !important;
+  --gm3-sys-color-surface-tint: var(--p-accent) !important;
+  --gm3-sys-color-shadow: var(--p-ink) !important;
+  --gm3-sys-color-scrim: #1b0b12 !important;
+
+  /* Older Calendar variable names. */
+  --primary: var(--p-accent) !important;
+  --on-primary: var(--p-on-accent) !important;
+  --primary-container: var(--p-accent-soft) !important;
+  --on-primary-container: var(--p-accent-ink) !important;
+  --secondary: var(--p-accent) !important;
+  --on-secondary: var(--p-on-accent) !important;
+  --secondary-container: var(--p-accent-soft) !important;
+  --on-secondary-container: var(--p-accent-ink) !important;
+  --tertiary: var(--p-accent-ink) !important;
+  --on-tertiary: var(--p-on-accent) !important;
+  --tertiary-container: var(--p-accent-softer) !important;
+  --on-tertiary-container: var(--p-accent-ink) !important;
+  --background: var(--p-bg) !important;
+  --on-background: var(--p-ink) !important;
+  --surface: var(--p-main) !important;
+  --on-surface: var(--p-ink) !important;
+  --on-surface-variant: var(--p-ink-2) !important;
+  --on-surface-variant-agm: var(--p-ink-2) !important;
+  --outline: var(--p-line-strong) !important;
+  --outline-variant: var(--p-line) !important;
+  --inverse-surface: var(--p-ink) !important;
+  --inverse-on-surface: var(--p-bg) !important;
+}
+
+/* ==========================================================================
+   5. Base page
+   ========================================================================== */
+
+html[data-petal="on"] body {
+  background-color: var(--p-bg) !important;
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, rgba(255, 255, 255, var(--p-top-light)), transparent 70%),
+    radial-gradient(900px 600px at 104% 108%, var(--p-accent-softer), transparent 70%) !important;
+  background-attachment: fixed !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] #yDmH0d {
+  background-color: transparent !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] ::selection {
+  background-color: var(--p-accent-soft) !important;
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :focus-visible {
+  outline-color: var(--p-accent) !important;
+}
+
+html[data-petal="on"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html[data-petal="on"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html[data-petal="on"] ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--p-line-strong);
+  background-clip: padding-box;
+}
+
+html[data-petal="on"] ::-webkit-scrollbar-thumb:hover {
+  border: 2px solid transparent;
+  background: var(--p-accent);
+  background-clip: padding-box;
+}
+
+html[data-petal="on"] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ==========================================================================
+   6. Top bar & toolbar
+   ========================================================================== */
+
+html[data-petal="on"] :where(#gb, #gb > div, header[role="banner"], [role="banner"], .d6McF) {
+  background-color: transparent !important;
+  color: var(--p-ink) !important;
+  box-shadow: none !important;
+}
+
+html[data-petal="on"] :where(header[role="banner"], [role="banner"]) {
+  border-bottom: 1px solid var(--p-line) !important;
+}
+
+html[data-petal="on"] :where(header[role="banner"], [role="banner"], #gb) :is([role="heading"], h1, h2) {
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :where(header[role="banner"], [role="banner"], #gb, [role="toolbar"]) :is([role="button"], button):not([data-eventchip]):not([data-eventid]) {
+  border-radius: 999px !important;
+  color: var(--p-ink-2) !important;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-petal="on"] :where(header[role="banner"], [role="banner"], #gb, [role="toolbar"]) :is([role="button"], button):not([data-eventchip]):not([data-eventid]) * {
+  color: inherit !important;
+}
+
+html[data-petal="on"] :where(header[role="banner"], [role="banner"], #gb, [role="toolbar"]) :is([role="button"], button):not([data-eventchip]):not([data-eventid]):hover {
+  background-color: var(--p-accent-soft) !important;
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :where(header[role="banner"], [role="banner"], #gb, [role="toolbar"]) :is([role="button"], button, a):focus-visible {
+  outline: 2px solid var(--p-accent) !important;
+  outline-offset: 2px !important;
+}
+
+html[data-petal="on"] :is(button, [role="button"]):is([aria-label="Today" i], [data-tooltip="Today" i]) {
+  border-radius: 999px !important;
+  background-color: var(--p-accent-softer) !important;
+  color: var(--p-accent-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--p-accent-soft) !important;
+}
+
+html[data-petal="on"] :is(button, [role="button"]):is([aria-label="Today" i], [data-tooltip="Today" i]) * {
+  color: inherit !important;
+}
+
+html[data-petal="on"] :where([role="search"], form[role="search"]) {
+  border: 1px solid var(--p-line) !important;
+  border-radius: 999px !important;
+  background-color: var(--p-surface) !important;
+  box-shadow: 0 3px 12px -8px rgba(var(--p-shadow), 0.35) !important;
+}
+
+html[data-petal="on"] :where([role="search"], form[role="search"]) :is(input, textarea) {
+  background-color: transparent !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :where([role="search"], form[role="search"]) :is(input, textarea)::placeholder {
+  color: var(--p-ink-3) !important;
+}
+
+html[data-petal="on"] :where([role="search"], form[role="search"]) :is([role="button"], button) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   7. Left sidebar
+   ========================================================================== */
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, [role="navigation"], nav, .YO50ue, .mkaajd, .o8t45d, .toUqff, .wBon4c, .Az5uJd.RLj2u, [aria-label="Main drawer"], [aria-label*="My calendars" i]) {
+  background-color: var(--p-sidebar) !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :is(.QQYuzf, .gboEAb) {
+  box-shadow: inset -1px 0 0 var(--p-line) !important;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) :is(div, span, p, a, label, button, [role="button"], [role="treeitem"]) {
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) :where([role="button"], button):not([data-eventchip]):not([data-eventid]) {
+  border-radius: 999px !important;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) :is([role="button"], button):not([data-eventchip]):not([data-eventid]):hover {
+  background-color: var(--p-accent-softer) !important;
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) :is([role="button"], button):not([data-eventchip]):not([data-eventid]):hover * {
+  color: inherit !important;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) :is([aria-current="true"], [aria-selected="true"], [aria-checked="true"]):not([role="checkbox"]):not([role="switch"]):not([aria-current="date"]) {
+  border-radius: 10px !important;
+  background-color: var(--p-accent-soft) !important;
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) :is([aria-current="true"], [aria-selected="true"], [aria-checked="true"]):not([role="checkbox"]):not([role="switch"]):not([aria-current="date"]) * {
+  color: inherit !important;
+}
+
+/* Today in the mini calendar. */
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) [aria-current="date"] {
+  border-radius: 999px !important;
+  background-color: var(--p-accent) !important;
+  color: var(--p-on-accent) !important;
+  box-shadow: 0 5px 12px -6px rgba(var(--p-accent-rgb), 0.85) !important;
+}
+
+html[data-petal="on"] :where(.QQYuzf, .gboEAb, nav, [role="navigation"]) [aria-current="date"] * {
+  color: inherit !important;
+}
+
+html[data-petal="on"] :is(.p6vobf .r4nke, .TUH0Sd .r4nke, .p6vobf.pWJCO .r4nke) {
+  border-radius: 50% !important;
+  background-color: var(--p-accent) !important;
+  color: var(--p-on-accent) !important;
+  box-shadow: 0 5px 12px -6px rgba(var(--p-accent-rgb), 0.85) !important;
+}
+
+html[data-petal="on"] :is(.p6vobf .r4nke, .TUH0Sd .r4nke, .p6vobf.pWJCO .r4nke) * {
+  color: inherit !important;
+}
+
+/* The "Create" button becomes the main pink call to action. */
+html[data-petal="on"] :is(button, [role="button"]):is([aria-label="Create" i], [data-tooltip="Create" i]):not([data-eventchip]):not([data-eventid]),
+html[data-petal="on"] :is(button, [role="button"]):is([aria-label="Create" i], [data-tooltip="Create" i]):not([data-eventchip]):not([data-eventid]):hover {
+  border: 0 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, var(--p-accent), var(--p-accent-hover)) !important;
+  color: var(--p-on-accent) !important;
+  box-shadow:
+    0 12px 22px -10px rgba(var(--p-accent-rgb), 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+html[data-petal="on"] :is(button, [role="button"]):is([aria-label="Create" i], [data-tooltip="Create" i]):not([data-eventchip]):not([data-eventid]) *,
+html[data-petal="on"] :is(button, [role="button"]):is([aria-label="Create" i], [data-tooltip="Create" i]):not([data-eventchip]):not([data-eventid]):hover * {
+  color: var(--p-on-accent) !important;
+}
+
+/* Right-hand add-on panels. */
+html[data-petal="on"] :where([role="complementary"]) {
+  background-color: var(--p-surface-2) !important;
+  border-left: 1px solid var(--p-line) !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :where([role="complementary"]) :where(p, span, div, label, h1, h2, h3, h4):not([role="button"], button, [role="button"] *, button *) {
+  color: var(--p-ink) !important;
+}
+
+/* ==========================================================================
+   8. Main calendar canvas & grid
+   ========================================================================== */
+
+html[data-petal="on"] :where([role="main"], [role="main"] > div) {
+  background-color: var(--p-main) !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :is(.RAaXne, .pbeTDb, .mXmivb, .Xro3Db-nUpftc > div, [role="main"] .pbeTDb, [role="main"] .mXmivb) {
+  background-color: transparent !important;
+}
+
+html[data-petal="on"] [role="main"] :where([role="grid"], [role="row"], [role="gridcell"], [role="columnheader"], [role="rowheader"], [data-datekey]) {
+  border-color: var(--p-line) !important;
+}
+
+html[data-petal="on"] [role="main"] :where([role="columnheader"], [role="rowheader"]) {
+  background-color: transparent !important;
+  color: var(--p-ink-2) !important;
+}
+
+html[data-petal="on"] [role="main"] :where([role="columnheader"], [role="rowheader"]) * {
+  color: inherit !important;
+}
+
+/* Today's number in the main grid header (e.g. week view). */
+html[data-petal="on"] [role="main"] :is(.p6vobf .r4nke, .TUH0Sd .r4nke) {
+  border-radius: 50% !important;
+  background-color: var(--p-accent) !important;
+  color: var(--p-on-accent) !important;
+  box-shadow: 0 5px 12px -6px rgba(var(--p-accent-rgb), 0.85) !important;
+}
+
+html[data-petal="on"] [role="main"] :is(.p6vobf .r4nke, .TUH0Sd .r4nke) * {
+  color: inherit !important;
+}
+
+/* Common (obfuscated) date-number classes; harmless when Google renames them. */
+html[data-petal="on"] :is(.w48V4c, .r4nke, .iMprOe, .sVASAd, .nSCxEf, .pCcXPe, .tWjOu, .wy3aMe, .EeuFAf) {
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] [role="tab"] {
+  color: var(--p-ink-2) !important;
+}
+
+html[data-petal="on"] [role="tab"][aria-selected="true"] {
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] [role="tablist"] {
+  border-color: var(--p-line) !important;
+}
+
+/* Rows used for tasks / "all day" rollover stay transparent. */
+html[data-petal="on"] :is([data-eventid="tasks_rollover_view"], [data-stacked-layout-chip="true"]) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   9. Event chips — recolored per calendar by content.js
+   ========================================================================== */
+
+html[data-petal="on"] [data-petal-event] {
+  --p-event-bg: #f7a8c4;
+  --p-event-ink: #52172c;
+
+  background-color: var(--p-event-bg) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-radius: 9px !important;
+  color: var(--p-event-ink) !important;
+  text-shadow: none !important;
+  box-shadow:
+    0 1px 2px rgba(var(--p-shadow), 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+html[data-petal="on"] [data-petal-event] * {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+html[data-petal="on"] [data-petal-event]:hover {
+  filter: saturate(1.06) brightness(1.02);
+  box-shadow:
+    0 5px 13px -3px rgba(var(--p-shadow), 0.32),
+    inset 4px 0 0 var(--p-accent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+}
+
+html[data-petal="on"] [data-petal-event]:focus-visible {
+  outline: 2px solid var(--p-accent-ink) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   10. Dialogs, popovers, menus & inputs
+   ========================================================================== */
+
+html[data-petal="on"] :where([role="dialog"], [role="alertdialog"]) {
+  border-color: var(--p-line) !important;
+  background-color: var(--p-surface) !important;
+  color: var(--p-ink) !important;
+  box-shadow: 0 22px 60px -24px rgba(var(--p-shadow), 0.5) !important;
+}
+
+html[data-petal="on"] :where([role="menu"], [role="listbox"]) {
+  border: 1px solid var(--p-line) !important;
+  border-radius: 16px !important;
+  background-color: var(--p-surface) !important;
+  color: var(--p-ink) !important;
+  box-shadow: 0 18px 44px -18px rgba(var(--p-shadow), 0.48) !important;
+  padding: 6px !important;
+}
+
+html[data-petal="on"] :where([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]) :where(h1, h2, h3, h4) {
+  color: var(--p-ink) !important;
+}
+
+/*
+ * Dialog / menu text uses theme ink so it stays readable even when Google's
+ * own appearance setting differs from the Petal mode. Labels inside buttons,
+ * links, menu items and options keep their own colors.
+ */
+html[data-petal="on"] :where([role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"]) :where(p, span, div, label, b, strong, small):not([role="button"], button, [role="button"] *, button *, a *, [role="menuitem"], [role="option"], [role="menuitem"] *, [role="option"] *) {
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :where([role="dialog"], [role="alertdialog"]) :where(a) {
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :where([role="menu"], [role="listbox"]) :where([role="menuitem"], [role="option"]) {
+  border-radius: 10px !important;
+  color: var(--p-ink) !important;
+}
+
+html[data-petal="on"] :where([role="menu"], [role="listbox"]) :where([role="menuitem"], [role="option"]) * {
+  color: inherit !important;
+}
+
+html[data-petal="on"] :where([role="menu"], [role="listbox"]) :where([role="menuitem"], [role="option"]):is(:hover, :focus, [aria-selected="true"], [aria-checked="true"]) {
+  background-color: var(--p-accent-softer) !important;
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] [role="tooltip"] {
+  border-radius: 8px !important;
+  background-color: var(--p-ink) !important;
+  color: var(--p-bg) !important;
+  box-shadow: 0 8px 20px -8px rgba(var(--p-shadow), 0.45) !important;
+}
+
+html[data-petal="on"] :is(input, textarea) {
+  caret-color: var(--p-accent) !important;
+}
+
+html[data-petal="on"] :is(input, textarea)::placeholder {
+  color: var(--p-ink-3) !important;
+  opacity: 1 !important;
+}
+
+html[data-petal="on"] :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--p-accent) !important;
+}
+
+html[data-petal="on"] :where([role="dialog"], [role="alertdialog"]) :where(input:not([type="checkbox"]):not([type="radio"]), textarea) {
+  background-color: transparent !important;
+  color: var(--p-ink) !important;
+}
+
+/* ==========================================================================
+   11. Small finishing touches
+   ========================================================================== */
+
+html[data-petal="on"] [role="main"] a,
+html[data-petal="on"] [role="complementary"] a {
+  color: var(--p-accent-ink) !important;
+}
+
+html[data-petal="on"] :is([role="progressbar"], progress) {
+  accent-color: var(--p-accent) !important;
+}
+
+html[data-petal="on"] hr {
+  border-color: var(--p-line) !important;
+}
