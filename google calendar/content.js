@@ -14,6 +14,13 @@
   // Google marks event chips with data-eventchip and/or role=button + data-eventid.
   const CHIP_SELECTOR = '[data-eventchip], [role="button"][data-eventid]';
 
+  const DECOR_ID = "petal-decor";
+  const DECOR_ITEMS = [
+    { name: "cherries", emoji: "🍒" },
+    { name: "bow", emoji: "🎀" },
+    { name: "rabbit", emoji: "🐰" }
+  ];
+
   // One color per calendar (the hash is taken from the calendar part of the event id),
   // so events from the same calendar share a color.
   const EVENT_PALETTES = {
@@ -148,12 +155,36 @@
     });
   }
 
+  function removeDecor() {
+    const decor = document.getElementById(DECOR_ID);
+    if (decor) decor.remove();
+  }
+
+  function mountDecor() {
+    if (!enabled || !document.body || document.getElementById(DECOR_ID)) return;
+
+    const decor = document.createElement("div");
+    decor.id = DECOR_ID;
+    decor.setAttribute("aria-hidden", "true");
+    decor.setAttribute("data-petal-decor", "1");
+
+    for (const item of DECOR_ITEMS) {
+      const charm = document.createElement("span");
+      charm.className = `petal-decor-charm petal-decor-${item.name}`;
+      charm.textContent = item.emoji;
+      decor.appendChild(charm);
+    }
+
+    document.body.appendChild(decor);
+  }
+
   function apply() {
     enabled = Boolean(settings.enabled);
 
     if (!enabled) {
       root.removeAttribute("data-petal");
       clearChipMarkers();
+      removeDecor();
       return;
     }
 
@@ -162,6 +193,7 @@
     root.setAttribute("data-petal-accent", settings.accent);
 
     scan(document.documentElement);
+    mountDecor();
   }
 
   const observer = new MutationObserver((records) => {
@@ -188,6 +220,10 @@
   darkQuery.addEventListener("change", () => {
     if (settings.mode === "auto" && enabled) apply();
   });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (enabled) mountDecor();
+  }, { once: true });
 
   chrome.storage.sync.get({ [STORAGE_KEY]: DEFAULTS }, (data) => {
     settings = normalizeSettings(data && data[STORAGE_KEY]);

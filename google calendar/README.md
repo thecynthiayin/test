@@ -4,6 +4,8 @@ A Microsoft Edge extension that gives Google Calendar a soft, girly pink theme.
 
 It has light and dark modes, plus an Auto mode that follows your device. You can pick one of three pink shades: Petal, Rose, or Mauve.
 
+Small cherry 🍒, bow 🎀, and rabbit 🐰 charms appear beside the popup title and in a tiny pill at the bottom-left of the Calendar page.
+
 ## Install
 
 1. Keep this `google calendar` folder in a safe place. Edge loads the extension from this folder, so do not move or delete it after you install.
@@ -33,6 +35,7 @@ Your settings are saved in Edge. They apply to every Google Calendar tab.
 - Text, input fields, and dialog boxes.
 - Event chips, using one of eight pastel colors per calendar. Events from the same calendar share one color.
 - Light and dark styles for each pink shade.
+- Three tiny emoji charms: a cherry pair, a bow, and a rabbit. The Calendar pill hides on windows narrower than 900 px and in print.
 
 The sidebar calendar list keeps Google's own color dots. Only event chips get the new pastel colors.
 
@@ -50,7 +53,7 @@ The extension uses no other sites, no analytics, and no background service.
 | File | Purpose |
 | --- | --- |
 | `manifest.json` | Extension details, permissions, icons, popup, and content script. |
-| `content.js` | Reads your settings, applies the theme, and colors event chips. |
+| `content.js` | Reads your settings, applies the theme, colors event chips, and adds the charm pill. |
 | `calendar.css` | All light and dark theme styles and the three pink shades. |
 | `popup.html` | Popup layout. |
 | `popup.css` | Popup styles for each mode and shade. |
