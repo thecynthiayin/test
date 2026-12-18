@@ -23,7 +23,10 @@
   ].join(", ");
 
   // Small cute charms. Each event or task gets one stable charm.
-  const EVENT_CHARMS = ["🍒", "🎀", "🐰"];
+  const EVENT_CHARMS = [
+    "🍒", "🎀", "🐰", "🍓", "🌸", "✨", "💖", "🐾", "🐱", "🌟",
+    "💫", "🪷", "🌷", "🩰", "🍬", "🍭", "🪽", "🦢", "🐝", "🦋"
+  ];
 
   // One color per calendar (the hash is taken from the calendar part of the event id),
   // so events from the same calendar share a color.
@@ -108,26 +111,10 @@
     return EVENT_CHARMS[hashString(eventId || "petal") % EVENT_CHARMS.length];
   }
 
-  function ensureChipCharm(chip, charm) {
-    let charmNode = chip.querySelector(".petal-event-charm");
-    if (!charmNode) {
-      charmNode = document.createElement("span");
-      charmNode.className = "petal-event-charm";
-      charmNode.setAttribute("aria-hidden", "true");
-
-      const wrapper = chip.firstElementChild;
-      if (wrapper && wrapper !== chip) {
-        const checkbox = wrapper.querySelector('[role="checkbox"], input[type="checkbox"]');
-        const anchor = checkbox ? checkbox.nextSibling : wrapper.firstChild;
-        wrapper.insertBefore(charmNode, anchor);
-      } else {
-        chip.insertBefore(charmNode, chip.firstChild);
-      }
-    }
-
-    if (charmNode.textContent !== charm) {
-      charmNode.textContent = charm;
-    }
+  // Charm is shown via a CSS ::after badge driven by this custom property,
+  // so Google Calendar DOM rebuilds cannot remove it.
+  function setChipCharm(chip, charm) {
+    chip.style.setProperty("--p-event-charm", JSON.stringify(charm));
   }
 
   function styleChip(chip) {
@@ -143,7 +130,7 @@
       currentBg === color.bg &&
       chip.getAttribute("data-petal-charm") === charm
     ) {
-      ensureChipCharm(chip, charm);
+      setChipCharm(chip, charm);
       return;
     }
 
@@ -151,7 +138,7 @@
     chip.style.setProperty("--p-event-ink", color.ink);
     chip.setAttribute("data-petal-event", "1");
     chip.setAttribute("data-petal-charm", charm);
-    ensureChipCharm(chip, charm);
+    setChipCharm(chip, charm);
   }
 
   function scan(node) {
@@ -214,7 +201,7 @@
       chip.removeAttribute("data-petal-charm");
       chip.style.removeProperty("--p-event-bg");
       chip.style.removeProperty("--p-event-ink");
-      chip.querySelectorAll(".petal-event-charm").forEach((charmNode) => charmNode.remove());
+      chip.style.removeProperty("--p-event-charm");
     });
   }
 

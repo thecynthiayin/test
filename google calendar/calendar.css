@@ -469,6 +469,7 @@ html[data-petal="on"] [data-petal-event] {
   --p-event-bg: #f7a8c4;
   --p-event-ink: #52172c;
 
+  overflow: visible !important;
   background-color: var(--p-event-bg) !important;
   background-image: none !important;
   border-color: transparent !important;
@@ -593,75 +594,35 @@ html[data-petal="on"] hr {
 }
 
 /* ==========================================================================
-   12. Cute charms — cherries, bows & rabbits
-   Drawn by CSS on the page body, so Calendar page rebuilds cannot remove them.
+   12. Cute charms — per event and task chip
+   Charm is a small badge outside the chip, so it never hides the title text.
    ========================================================================== */
 
-html[data-petal="on"] body::after {
-  content: "🍒  🎀  🐰";
-  position: fixed !important;
-  inset: auto auto 14px 16px !important;
-  z-index: 2147483647 !important;
-  display: flex !important;
+/* Small charm badge outside each event or task chip. */
+html[data-petal="on"] [data-petal-event]::after {
+  content: var(--p-event-charm, "✨") !important;
+  position: absolute !important;
+  top: -9px !important;
+  right: -9px !important;
+  display: inline-flex !important;
   align-items: center;
-  margin: 0 !important;
-  padding: 5px 10px !important;
+  justify-content: center;
+  min-width: 1.2em;
+  padding: 1px 3px !important;
   border: 1px solid var(--p-line) !important;
   border-radius: 999px !important;
   background-color: var(--p-surface) !important;
   box-shadow:
-    0 6px 16px -8px rgba(var(--p-shadow), 0.42),
+    0 4px 10px -4px rgba(var(--p-shadow), 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
   color: var(--p-ink) !important;
   font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif !important;
-  font-size: 15px !important;
-  font-weight: 400 !important;
-  line-height: 1 !important;
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  white-space: pre !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
-  animation: petal-charm-bob 3.8s ease-in-out infinite;
-}
-
-@keyframes petal-charm-bob {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: -2deg;
-  }
-  50% {
-    translate: 0 -2px;
-    rotate: 2deg;
-  }
-}
-
-/* Small charm inside each event or task chip. */
-html[data-petal="on"] [data-petal-event] .petal-event-charm {
-  display: inline-flex !important;
-  align-items: center;
-  flex: 0 0 auto;
-  margin-right: 0.35em;
-  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif !important;
-  font-size: 0.92em !important;
+  font-size: 0.82em !important;
   line-height: 1 !important;
   white-space: nowrap !important;
   pointer-events: none !important;
   user-select: none !important;
   -webkit-user-select: none !important;
+  z-index: 3 !important;
   filter: drop-shadow(0 1px 1px rgba(var(--p-shadow), 0.22));
-}
-
-@media print {
-  html[data-petal="on"] body::after {
-    display: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-petal="on"] body::after {
-    animation: none !important;
-  }
 }
